@@ -271,14 +271,17 @@ class MathAnimate(BaseTool):
         return result
 
     @staticmethod
-    def _scan_scene_code(code: str) -> list[str]:
+    def _scan_scene_code(code: str, extra_import_roots: frozenset[str] = frozenset()) -> list[str]:
         """Static safety scan of caller-supplied Manim scene code (issue #219).
 
         Returns a de-duplicated list of disallowed constructs (dangerous
         imports, builtins, and sandbox-escape dunders). Empty list means the
         scan found nothing to block — which is NOT a guarantee the code is safe.
         A syntax error is left for Manim to report, so it returns no violations.
+        ``extra_import_roots`` lets another tool that runs Python the same way
+        (blender_scene) allow its own host modules on top of the base allowlist.
         """
+        allowed_roots = _ALLOWED_IMPORT_ROOTS | extra_import_roots
         try:
             tree = ast.parse(code)
         except SyntaxError:
@@ -286,7 +289,7 @@ class MathAnimate(BaseTool):
 
         def bad_path(dotted: str) -> bool:
             parts = dotted.split(".")
-            return parts[0] not in _ALLOWED_IMPORT_ROOTS or any(p in _BLOCKED_ATTRS for p in parts[1:])
+            return parts[0] not in allowed_roots or any(p in _BLOCKED_ATTRS for p in parts[1:])
 
         violations: list[str] = []
         for node in ast.walk(tree):
