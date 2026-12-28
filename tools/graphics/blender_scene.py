@@ -31,6 +31,10 @@ from tools.base_tool import (
 from tools.graphics.blender_world import find_blender
 from tools.graphics.math_animate import MathAnimate
 
+# Blender's own Python modules, allowed in scripts on top of math_animate's
+# pure-computation allowlist.
+_BLENDER_IMPORT_ROOTS = frozenset({"bpy", "mathutils", "bmesh"})
+
 _RUNTIME_SCRIPT = Path(__file__).resolve().parent / "templates" / "blender-scene-runtime.py"
 _STILL_EXTS = {".png"}
 # Encoder args per container. Alpha survives only in .mov (ProRes 4444) and .webm (VP9).
@@ -192,7 +196,7 @@ class BlenderScene(BaseTool):
         if not script:
             return ToolResult(success=False, error="script or script_path is required")
         if not inputs.get("allow_unsafe_code", False):
-            violations = MathAnimate._scan_scene_code(script)
+            violations = MathAnimate._scan_scene_code(script, _BLENDER_IMPORT_ROOTS)
             if violations:
                 return ToolResult(success=False, error=(
                     "script blocked by the blender_scene safety scan. This tool executes "

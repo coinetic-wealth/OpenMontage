@@ -20,14 +20,13 @@
 </p>
 
 <p align="center">
-  <a href="#comece-a-partir-de-um-vídeo-que-você-já-ama">Cole Um Vídeo</a> &nbsp;·&nbsp;
-  <a href="#início-rápido">Início Rápido</a> &nbsp;·&nbsp;
-  <a href="#experimente-estes-prompts">Experimente Estes Prompts</a> &nbsp;·&nbsp;
+  <a href="https://openmontage.video/#download">Baixar Studio</a> &nbsp;·&nbsp;
+  <a href="#veja-o-que-você-pode-criar-ou-editar">Exemplos</a> &nbsp;·&nbsp;
+  <a href="#início-rápido">Instalação manual</a> &nbsp;·&nbsp;
+  <a href="#experimente-estes-prompts">Prompts</a> &nbsp;·&nbsp;
   <a href="#pipelines">Pipelines</a> &nbsp;·&nbsp;
-  <a href="#como-funciona">Como Funciona</a> &nbsp;·&nbsp;
   <a href="docs/PROVIDERS.md">Provedores</a> &nbsp;·&nbsp;
-  <a href="docs/PR_REVIEW_GUIDE.md">Guia de Revisão</a> &nbsp;·&nbsp;
-  <a href="AGENT_GUIDE.md">Guia do Agente</a>
+  <a href="#como-funciona">Como funciona</a>
 </p>
 
 <p align="center">
@@ -54,63 +53,69 @@
 
 ---
 
-> **Algo novo está tomando forma.**
->
-> Estamos construindo algo novo para pessoas criativas e procuramos mentes curiosas para experimentar cedo.
->
-> **[Ficou curioso? Dê uma primeira olhada e entre para os primeiros usuários.](https://github.com/calesthio/OpenMontage/discussions/892)**
-
 Transforme seu assistente de código com IA em um estúdio completo de produção de vídeo. Descreva o que você quer em linguagem comum — seu agente cuida da pesquisa, do roteiro, da geração de assets, da edição e da composição final.
 
-**Distinção importante:** o OpenMontage consegue fazer vídeos baseados em imagens, mas também consegue fazer um **vídeo de verdade** em fluxos gratuitos/open source: o agente monta um corpus a partir de footage de banco gratuito e de arquivos abertos, recupera clipes de movimento reais, edita tudo em uma timeline e renderiza uma peça acabada. Isso não é o truque de sempre de "anima meia dúzia de fotos e chama de vídeo".
+A maneira mais fácil de começar é com o **[OpenMontage Studio](https://openmontage.video/)**, nosso aplicativo para computador. Se preferir configurar o projeto de código aberto por conta própria, siga o [guia de início rápido](#início-rápido).
 
-<div align="center">
-  <video src="https://github.com/user-attachments/assets/f77ce7a4-68b8-4f94-a287-e94bf50a32e1" width="100%" controls></video>
-</div>
+## Veja o que você pode criar ou editar
 
-> **"SIGNAL FROM TOMORROW"** — um trailer cinematográfico de ficção científica produzido inteiramente pelo OpenMontage: conceito, roteiro, plano de cenas, clipes de movimento gerados pelo Veo, trilha sonora e composição em Remotion.
-
-<div align="center">
-  <video src="https://github.com/user-attachments/assets/8daca07f-cdf8-4bec-89c3-9dc2176363fa" width="100%" controls></video>
-</div>
-
-> **"THE LAST BANANA"** — um curta animado de 60 segundos no estilo Pixar sobre uma banana solitária que encontra amizade em um kiwi. 6 clipes de movimento gerados pelo Kling v3 (via fal.ai), narração com Google Chirp3-HD, música de piano livre de royalties, legendas palavra a palavra no estilo TikTok e composição em Remotion. Custo total: **US$ 1,33**.
-
-<div align="center">
-  <video src="https://github.com/user-attachments/assets/0a71333b-9b05-40b5-8800-a0a679e9b433" width="100%" controls></video>
-</div>
-
-> **"OBJECTS IN OVERDRIVE"** — uma vitrine 3D de 54 segundos conduzida pela música, com dez objetos de coreografia distinta: móveis que desafiam a gravidade, derrapagens de carro congeladas, impactos de tecido, lentes refrativas, engrenagens em movimento, um robô acrobático e mais. Animação e física personalizadas em Blender, tipografia cinética e uma trilha phonk. Renderizado com Blender Eevee/Cycles e montado com FFmpeg. Sem narração.
-
-<div align="center">
-  <video src="https://github.com/user-attachments/assets/88962725-97a0-4aac-a08e-34aaa9d8bb92" width="100%" controls></video>
-</div>
-
-> **"Reimagine Your Universe"** — um filme vertical de transformação de 50 segundos em que uma ideia visual atravessa objetos, eras, materiais e escalas. Cinco cenas de movimento geradas, narração esparsa com Google Chirp, trilha do Pixabay e uma composição sob medida em HyperFrames transformam clipes separados em uma única jornada cinematográfica autoral. Custo total: **cerca de US$ 4**.
-
-<div align="center">
-  <video src="https://github.com/user-attachments/assets/c947070c-95ee-4d73-8d76-0bd3dc4826eb" width="100%" controls></video>
-</div>
-
-> **"Products Come to Life"** — um filme de produto de 60 segundos construído a partir de fotos-herói aprovadas. Cinco produtos de superfície rígida se separam em sua própria engenharia e se remontam, com cada foto fixada como primeiro e último quadro, de modo que o modelo invente o movimento sem perder a identidade do produto. Geração de imagem para vídeo, som sob medida, narração e uma composição personalizada completam o filme.
-
-<div align="center">
-  <video src="https://github.com/user-attachments/assets/6815c2d2-17a3-4057-b9a0-893fc9c05bef" width="100%" controls></video>
-</div>
-
-> **"Imagine the Possibilities with OpenMontage"** — sete mundos gerados reunidos em uma vitrine só com música. Três modelos de imagem fornecem as artes de campanha, moda e mundo em miniatura; quatro modelos de vídeo expandem a jornada por arquitetura, transformação de materiais, uma estufa viva e um encontro com uma criatura. O OpenMontage anima as imagens, edita o movimento, unifica a trilha sonora e encerra com o Monty the Clapper. Custo de geração do material: **cerca de US$ 5**.
-
-<div align="center">
-  <video src="https://github.com/user-attachments/assets/a524f02a-2d18-42ca-a2c4-d3dc09503546" width="100%" controls></video>
-</div>
-
-> **"How Salt Made History"** — um documentário cinematográfico de 100 segundos sobre o mineral que financiou impérios, moldou rotas comerciais, provocou revoluções e nos deu a palavra "salário". Imagens reais se entrelaçam com narração original e motion graphics feitos à mão para o título gravado, a revelação etimológica, os mapas animados, a linha do tempo histórica e a tese final.
-
-<div align="center">
-  <video src="https://github.com/user-attachments/assets/61919fb8-9dd1-446c-b833-dca82f6a3af8" width="100%" controls></video>
-</div>
-
-> **"One Prompt Built This Complete 3D World"** — uma jornada contínua de 60 segundos por um mundo de fantasia coerente e editável. Regiões de terreno distintas, uma vila habitada, cursos d'água, ruínas, vegetação densa e a revelação tardia de um marco-herói são montados a partir de assets 3D texturizados e depois reunidos com iluminação cinematográfica, música atmosférica e um trajeto de câmera planejado.
+<table>
+  <tr>
+    <td align="center" valign="top" width="33%"><strong>Cenas de cinema</strong><video src="https://github.com/user-attachments/assets/ab604493-4a7c-4d84-86b5-3d11afe96b3b" controls></video></td>
+    <td align="center" valign="top" width="33%"><strong>Motion graphics</strong><video src="https://github.com/user-attachments/assets/a46da26d-c674-42c8-a810-7fece8d8aca6" controls></video></td>
+    <td align="center" valign="top" width="33%"><strong>Planos-sequência</strong><video src="https://github.com/user-attachments/assets/10170b14-20e3-462d-b51a-7271acf831d7" controls></video></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="33%"><strong>Anúncios de jogos</strong><video src="https://github.com/user-attachments/assets/149888d5-757e-4a3b-bc5f-5a0feedf3062" controls></video></td>
+    <td align="center" valign="top" width="33%"><strong>Vídeos de marca</strong><video src="https://github.com/user-attachments/assets/7c3c3e03-ccb4-4792-a6b6-be33fe7a6431" controls></video></td>
+    <td align="center" valign="top" width="33%"><strong>Demos de produtos</strong><video src="https://github.com/user-attachments/assets/0f748599-fa06-499f-b55c-94024dc0f5af" controls></video></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="33%"><strong>Mundos 3D</strong><video src="https://github.com/user-attachments/assets/d7b3b382-cde7-49c1-b45e-19717e8d98c8" controls></video></td>
+    <td align="center" valign="top" width="33%"><strong>Anime à mão</strong><video src="https://github.com/user-attachments/assets/8d09066d-b78d-4ae8-a05a-6ee84c84bc63" controls></video></td>
+    <td align="center" valign="top" width="33%"><strong>Explicar documentos</strong><video src="https://github.com/user-attachments/assets/e458d5d8-eb90-4547-898c-918d98e74b09" controls></video></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="33%"><strong>Apresentadores de IA</strong><video src="https://github.com/user-attachments/assets/a0e1df6f-b37f-4d12-9fe1-cccdb1bb2c72" controls></video></td>
+    <td align="center" valign="top" width="33%"><strong>Anúncios UGC</strong><video src="https://github.com/user-attachments/assets/04324bc0-6503-45a9-aa07-68fab4ac241a" controls></video></td>
+    <td align="center" valign="top" width="33%"><strong>Curtas animados</strong><video src="https://github.com/user-attachments/assets/ac2d159a-919f-483a-a6d2-a9244e5103d9" controls></video></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="33%"><strong>Animação de produtos</strong><video src="https://github.com/user-attachments/assets/76e08458-5745-4799-98de-401f63da9ca0" controls></video></td>
+    <td align="center" valign="top" width="33%"><strong>Comerciais</strong><video src="https://github.com/user-attachments/assets/ebe40abb-c7e0-42e1-8468-f5e1f43bf842" controls></video></td>
+    <td align="center" valign="top" width="33%"><strong>Anúncios por referência</strong><video src="https://github.com/user-attachments/assets/56782d7a-26a2-4c8a-846f-aa7f152b2c02" controls></video></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="33%"><strong>Telas de apps</strong><video src="https://github.com/user-attachments/assets/c3d91696-a982-42d8-9dde-83bc1fa0dd25" controls></video></td>
+    <td align="center" valign="top" width="33%"><strong>Paletas de cores</strong><video src="https://github.com/user-attachments/assets/2c7cfa54-3d0d-4669-af7e-e484f953cbff" controls></video></td>
+    <td align="center" valign="top" width="33%"><strong>Rastrear telas</strong><video src="https://github.com/user-attachments/assets/c8c75ff6-a5ba-44e6-9107-05ba714290a8" controls></video></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="33%"><strong>Correção de cor</strong><video src="https://github.com/user-attachments/assets/8051e57a-1cb5-45bf-8701-9c9ea68009ed" controls></video></td>
+    <td align="center" valign="top" width="33%"><strong>Trocar cores</strong><video src="https://github.com/user-attachments/assets/3d11d676-e049-43d6-af7b-91c8d7dc0f5e" controls></video></td>
+    <td align="center" valign="top" width="33%"><strong>Trocar o fundo</strong><video src="https://github.com/user-attachments/assets/b666efe8-538d-45b8-b37f-ae0ae1686ca2" controls></video></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="33%"><strong>Trocar personagens</strong><video src="https://github.com/user-attachments/assets/a72cf26a-7323-4377-92a2-84914cd7dbe3" controls></video></td>
+    <td align="center" valign="top" width="33%"><strong>Recortar fotos</strong><video src="https://github.com/user-attachments/assets/dad4f445-775a-4b25-8dcf-9991a69f5583" controls></video></td>
+    <td align="center" valign="top" width="33%"><strong>Aumentar resolução</strong><video src="https://github.com/user-attachments/assets/2229b4e8-f2eb-4751-8c0c-89a2eb537cf9" controls></video></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="33%"><strong>Edição ágil</strong><video src="https://github.com/user-attachments/assets/6ba8c8de-843c-4325-9e2a-1877fabffac3" controls></video></td>
+    <td align="center" valign="top" width="33%"><strong>Cortes no ritmo</strong><video src="https://github.com/user-attachments/assets/0fdbea9b-2931-4f0e-8819-d2e6138eca4f" controls></video></td>
+    <td align="center" valign="top" width="33%"><strong>Podcast multicâmera</strong><video src="https://github.com/user-attachments/assets/1e267df2-f520-424a-b3b7-c1d88f025cd3" controls></video></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="33%"><strong>Enquadramento vertical</strong><video src="https://github.com/user-attachments/assets/2a7a35c9-938e-47c9-b6d8-e9529495ae26" controls></video></td>
+    <td align="center" valign="top" width="33%"><strong>Estabilização</strong><video src="https://github.com/user-attachments/assets/2a6b8232-0c8e-4da0-8598-9a3c66e3705f" controls></video></td>
+    <td align="center" valign="top" width="33%"><strong>Legendas estilizadas</strong><video src="https://github.com/user-attachments/assets/482e7ea4-b036-40d2-ab8e-3802a1ed120d" controls></video></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="33%"><strong>Design de som</strong><video src="https://github.com/user-attachments/assets/fc1e8011-738e-4170-86fe-89823c2f846a" controls></video></td>
+    <td align="center" valign="top" width="33%"><strong>Duração da música</strong><video src="https://github.com/user-attachments/assets/5aa6fa9f-c01f-4739-b364-87de81cba82f" controls></video></td>
+    <td align="center" valign="top" width="33%"><strong>Dublagem</strong><video src="https://github.com/user-attachments/assets/757b8288-803b-47bd-b5f7-e1a6db49cb7f" controls></video></td>
+  </tr>
+</table>
 
 <p align="center">
   <a href="https://www.youtube.com/@OpenMontage?sub_confirmation=1"><strong>Inscreva-se no @OpenMontage no YouTube</strong></a> para ver os vídeos novos assim que saem — cada vídeo traz o prompt completo, a pipeline, as ferramentas usadas e o custo, para que você possa reproduzi-lo.
@@ -702,6 +707,8 @@ Todos os arquivos de plataforma apontam para o `AGENT_GUIDE.md` compartilhado (g
 
 ## Como Contribuir
 
+[Guia de revisão](docs/PR_REVIEW_GUIDE.md) · [Guia do agente](AGENT_GUIDE.md)
+
 O OpenMontage foi feito para ser estendido. As duas contribuições mais comuns:
 
 ### Adicionando Uma Nova Ferramenta
@@ -753,11 +760,11 @@ make test
 
 ## Histórico De Estrelas
 
-<a href="https://star-history.dera.page/#calesthio/OpenMontage&type=date&legend=top-left">
+<a href="https://star-history.dera.page/#OpenMontageInc/OpenMontage&type=date&legend=top-left">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://star-history.dera.page/svg?repos=calesthio/OpenMontage&type=date&theme=dark&legend=top-left" />
-    <source media="(prefers-color-scheme: light)" srcset="https://star-history.dera.page/svg?repos=calesthio/OpenMontage&type=date&legend=top-left" />
-    <img alt="Star History Chart" src="https://star-history.dera.page/svg?repos=calesthio/OpenMontage&type=date&legend=top-left" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://star-history.dera.page/svg?repos=OpenMontageInc/OpenMontage&type=date&theme=dark&legend=top-left" />
+    <source media="(prefers-color-scheme: light)" srcset="https://star-history.dera.page/svg?repos=OpenMontageInc/OpenMontage&type=date&legend=top-left" />
+    <img alt="Star History Chart" src="https://star-history.dera.page/svg?repos=OpenMontageInc/OpenMontage&type=date&legend=top-left" />
   </picture>
 </a>
 

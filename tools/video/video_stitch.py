@@ -12,6 +12,7 @@ import json
 import shutil
 import tempfile
 import time
+from fractions import Fraction
 from pathlib import Path
 from typing import Any, Optional
 
@@ -289,6 +290,8 @@ class VideoStitch(BaseTool):
                 try:
                     num, den = rfr.split("/")
                     info["fps"] = round(int(num) / int(den), 2)
+                    # Exact rate for re-encoding: 30000/1001 is neither 29 nor 29.97.
+                    info["frame_rate"] = str(Fraction(int(num), int(den)))
                 except (ValueError, ZeroDivisionError):
                     info["fps"] = None
                 break
@@ -411,7 +414,7 @@ class VideoStitch(BaseTool):
 
     def _resolve_normalization_target(
         self, inputs: dict[str, Any], probes: list[dict[str, Any]]
-    ) -> tuple[int, int, int, str, str]:
+    ) -> tuple[int, int, int | str, str, str]:
         """Determine the target resolution, fps, and codecs for normalization.
 
         Returns (width, height, fps, video_codec, audio_codec).
@@ -439,11 +442,11 @@ class VideoStitch(BaseTool):
         ref = probes[0] if probes else {}
         width = target_w or ref.get("width", 1920)
         height = target_h or ref.get("height", 1080)
-        fps = target_fps or ref.get("fps", 30)
+        fps = target_fps or ref.get("frame_rate") or ref.get("fps", 30)
         video_codec = inputs.get("codec", "libx264")
         audio_codec = "aac"
 
-        return (width, height, int(fps), video_codec, audio_codec)
+        return (width, height, fps, video_codec, audio_codec)
 
     def _normalize_clip(
         self,
@@ -451,7 +454,7 @@ class VideoStitch(BaseTool):
         output_path: Path,
         width: int,
         height: int,
-        fps: int,
+        fps: int | str,
         video_codec: str,
         audio_codec: str,
         crf: int,

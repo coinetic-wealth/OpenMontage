@@ -13,6 +13,10 @@ import {
 } from "remotion";
 
 import { CinematicRendererProps, CinematicTone, CinematicVideoScene } from "./cinematic/types";
+import {
+  resolveSceneDurationFrames,
+  resolveTrimAfterFrames,
+} from "./cinematic/trim-after.js";
 import { CaptionOverlay } from "./components/CaptionOverlay";
 import { resolveAsset } from "./lib/resolveAsset";
 
@@ -28,6 +32,8 @@ const toneGradient = (tone: CinematicTone) => {
       return "linear-gradient(180deg, rgba(2,4,8,0.14) 0%, rgba(0,0,0,0.56) 100%)";
     case "neutral":
       return "linear-gradient(180deg, rgba(10,10,12,0.16) 0%, rgba(0,0,0,0.42) 100%)";
+    case "none":
+      return "transparent";
     case "cold":
     default:
       return "linear-gradient(180deg, rgba(8,16,24,0.18) 0%, rgba(2,4,8,0.42) 100%)";
@@ -37,7 +43,7 @@ const toneGradient = (tone: CinematicTone) => {
 const SceneVideo: React.FC<{ scene: CinematicVideoScene }> = ({ scene }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const durationInFrames = Math.max(1, Math.round(scene.durationSeconds * fps));
+  const durationInFrames = resolveSceneDurationFrames(scene, fps);
   const fadeInFrames = scene.fadeInFrames ?? 10;
   const fadeOutFrames = scene.fadeOutFrames ?? 10;
   const fadeOutStart = Math.max(0, durationInFrames - fadeOutFrames);
@@ -66,10 +72,9 @@ const SceneVideo: React.FC<{ scene: CinematicVideoScene }> = ({ scene }) => {
     scene.trimBeforeSeconds !== undefined
       ? Math.round(scene.trimBeforeSeconds * fps)
       : undefined;
-  const trimAfter =
-    scene.trimAfterSeconds !== undefined
-      ? Math.round(scene.trimAfterSeconds * fps)
-      : undefined;
+  // Scaled so Remotion's rate-blind internal trim bound expires exactly
+  // when playback reaches the caller's trimAfterSeconds (see helper).
+  const trimAfter = resolveTrimAfterFrames(scene, fps);
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#020407", opacity }}>
@@ -493,7 +498,11 @@ export const CinematicRenderer: React.FC<CinematicRendererProps> = ({
         <Sequence
           key={scene.id}
           from={Math.round(scene.startSeconds * FPS)}
-          durationInFrames={Math.round(scene.durationSeconds * FPS)}
+          durationInFrames={
+            scene.kind === "video"
+              ? resolveSceneDurationFrames(scene, FPS)
+              : Math.round(scene.durationSeconds * FPS)
+          }
         >
           {scene.kind === "video" ? (
             <SceneVideo scene={scene} />

@@ -84,9 +84,9 @@ def test_full_mix_matches_independent_millisecond_ffmpeg_reference(tmp_path):
     reference = tmp_path / "reference.wav"
     # Explicit native sidechain inputs, with the requested millisecond values.
     graph = (
-        "[0:a]asplit=2[voice][key];"
-        "[1:a][key]sidechaincompress=threshold=0.02:ratio=9:attack=200:release=500:"
-        "level_sc=1:mix=0.9,volume=0.45[bed];"
+        "[0:a]asplit=2[voice][key_raw];[key_raw]apad[key];[1:a]apad[music];"
+        "[music][key]sidechaincompress=threshold=0.02:ratio=9:attack=200:release=500:"
+        "level_sc=1:mix=0.9,atrim=duration=2,volume=0.45[bed];"
         "[voice][bed]amix=inputs=2:duration=longest:normalize=0,alimiter=limit=1:level=0[out]"
     )
     subprocess.run(
@@ -102,3 +102,16 @@ def test_full_mix_matches_independent_millisecond_ffmpeg_reference(tmp_path):
     # active, independently of sidechain EOF/tail behavior.
     start, end = int(0.05 * rate), int(1.1 * rate)
     assert max(abs(a - b) for a, b in zip(actual[start:end], expected[start:end])) <= 1
+
+
+@pytest.mark.parametrize("operation", ["duck", "full_mix"])
+def test_music_bed_survives_after_the_speech_key_goes_quiet(tmp_path, operation):
+    # sidechaincompress stops at its first input to end. An unpadded speech key
+    # could end first on threaded ffmpeg builds and silence the music around
+    # 1.0 s in roughly 1 of 30 CI runs. Repeat to make a regression likely to show.
+    for attempt in range(8):
+        run = tmp_path / str(attempt)
+        run.mkdir()
+        output, _, _ = _execute(run, operation, {"attack_ms": 200, "release_ms": 500})
+        samples, rate = _samples(output)
+        assert _rms(samples, rate, 1.5, 1.9) > 0.5 * _rms(samples, rate, 0.05, 0.15)
