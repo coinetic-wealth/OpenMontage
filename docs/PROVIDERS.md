@@ -1113,6 +1113,26 @@ installed: in CI or a cloud sandbox it reports unavailable and the selector
 uses the other image providers, so run image-generation steps on that machine
 when you want to use it.
 
+#### No API key: Nano Banana 3 through the Antigravity CLI (`agy_image`)
+
+If you have Google's [Antigravity CLI](https://antigravity.google/docs/cli)
+signed in, `agy_image` reaches Nano Banana 3 (`gemini-nano-banana-3`) through
+it instead of the Gemini API. Images come out of the Google account's Gemini
+quota (`agy usage`), so there is no per-image bill and no `GEMINI_API_KEY`.
+
+1. Install the Antigravity CLI and run `agy login`
+2. Optional: set `AGY_CLI_PATH` if `agy` is not on `PATH`
+
+`agy -p` hands the job to agy's built-in `image-generator` subagent, whose
+`generate_image` tool takes a prompt, an aspect ratio (1:1, 2:3, 3:2, 3:4, 4:3,
+9:16, 16:9) and optional local reference images to edit or combine. The
+pipeline's prompt is passed verbatim. Output is about 1 MP (9:16 came back
+756x1344); give `size` to get an exact frame (centre-crop and resize, with a
+warning when it upscales). Each image takes one to two minutes. The agy route
+cannot ask for 2K-8K, transparent backgrounds, layered SVG or layer splits; use
+the Gemini API (`google_imagen`) for those. The tool is available only where
+`agy` is installed and signed in. See `.agents/skills/agy-image/SKILL.md`.
+
 **GPT Image 2.6 on fal:** `openai_fal_image` exposes `gpt-image-2.6-flare` and
 `gpt-image-2.6-sunburst` (generate and edit) with `FAL_KEY`. fal bills them by
 tokens at OpenAI's list rates (image output $30 per 1M tokens), so the price depends
@@ -1664,6 +1684,7 @@ These tools require only FFmpeg or Python packages — no GPU, no API key.
 | **Pika** | `PIKA_API_KEY` | `pika_video` | Prepaid, per output second ($0.01–0.08/s) |
 | **OpenAI** | `OPENAI_API_KEY` | `openai_tts`, `openai_image` | Paid only |
 | **Codex CLI** (ChatGPT plan) | none (`codex login`) | `codex_image` | Included in paid ChatGPT plans, counts against plan limits |
+| **Antigravity CLI** (Google account) | none (`agy login`) | `agy_image` | Counts against the account's Gemini quota (`agy usage`) |
 | **xAI** | `XAI_API_KEY` | `grok_image`, `grok_video` | Paid only |
 | **Runway** | `RUNWAY_API_KEY` | `runway_video` | Free trial + paid |
 | **Higgsfield** | `HIGGSFIELD_API_KEY` + `HIGGSFIELD_API_SECRET` | `higgsfield_video` | Subscription ($15-84/mo) |
