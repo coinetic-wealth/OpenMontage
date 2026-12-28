@@ -247,6 +247,34 @@ class AudioMixer(BaseTool):
         """
         return f"[{in_label}]alimiter=limit=1:level=0[{out_label}]"
 
+    def _probe_seconds(self, path: str) -> float | None:
+        """Container duration in seconds, or None when ffprobe cannot tell."""
+        cmd = ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)]
+        try:
+            value = float(self.run_command(cmd).stdout.strip().split("\n")[0])
+        except Exception:
+            return None
+        return value if math.isfinite(value) and value > 0 else None
+
+    @staticmethod
+    def _sidechain(main: str, key: str, out: str, attack: Any, release: Any, music_seconds: float | None) -> str:
+        """Duck ``main`` by ``key`` without losing the end of ``main``.
+
+        sidechaincompress stops as soon as either input ends and drops samples
+        it has queued but not yet matched with the other input. On threaded
+        ffmpeg builds (7+) one input often arrives well ahead of the other, so
+        the music bed was cut short at random (about 1 run in 30 on CI). Both
+        inputs are padded with silence so neither ends, and the output is
+        trimmed to the music's real length; that trim is what ends the stream.
+        Without a known length only the key is padded, the previous behaviour.
+        """
+        compress = (f"sidechaincompress=threshold=0.02:ratio=9:attack={attack}:release={release}:"
+                    "level_sc=1:mix=0.9")
+        if music_seconds:
+            return (f"{main}apad[sc_main];{key}apad[sc_key];"
+                    f"[sc_main][sc_key]{compress},atrim=duration={music_seconds:.6f}{out}")
+        return f"{key}apad[sc_key];{main}[sc_key]{compress}{out}"
+
     def _track_filters(self, track: dict[str, Any]) -> list[str]:
         """Build per-track filters on the source timeline before scheduling it.
 
@@ -451,11 +479,10 @@ class AudioMixer(BaseTool):
         attack = ducking.get("attack_ms", 200)
         release = ducking.get("release_ms", 500)
 
-        # Sidechain compress: use speech as the key signal to duck music
+        # Sidechain compress: use speech as the key signal to duck music.
         filter_complex = (
-            f"[1:a]sidechaincompress="
-            f"threshold=0.02:ratio=9:attack={attack}:release={release}:"
-            f"level_sc=1:mix=0.9[ducked];"
+            self._sidechain("[1:a]", "[0:a]", "[ducked]", attack, release,
+                            self._probe_seconds(music_path)) + ";"
             f"[ducked]volume={music_vol * 3}[music_out];"  # compensate sidechain level
             # normalize=0: the default normalize=1 halves both inputs, so the
             # speech came out 6 dB down. No loudnorm follows, so guard clipping.
@@ -576,6 +603,15 @@ class AudioMixer(BaseTool):
         for i, track in enumerate(all_tracks):
             input_args.extend(["-i", track["path"]])
             filters = self._track_filters(track)
+            if target is not None:
+                # When one stream ends before the others, FFmpeg can drop the
+                # rest of the ducked music at random. Keep every track open
+                # with silence; only the final atrim ends the mix.
+                filters.append("apad")
+                # On a track with no samples, apad emits frames with a missing
+                # timestamp, or a huge negative one after adelay. atrim never
+                # ends those and the other tracks go silent: number them.
+                filters.append("asetpts='if(gte(PTS,0),PTS,N/SR/TB)'")
 
             if filters:
                 filter_chain = ",".join(filters)
@@ -607,14 +643,7 @@ class AudioMixer(BaseTool):
                 )
             else:
                 filter_parts.append(f"[a{speech_indices[0]}]acopy[speech_all]")
-            if target is not None:
-                filter_parts.append("[speech_all]asplit=2[speech_key_raw][speech_out]")
-                filter_parts.append(
-                    f"[speech_key_raw]apad=whole_dur={target},"
-                    f"atrim=duration={target},asetpts=PTS-STARTPTS[speech_key]"
-                )
-            else:
-                filter_parts.append("[speech_all]asplit=2[speech_key][speech_out]")
+            filter_parts.append("[speech_all]asplit=2[speech_key][speech_out]")
 
             # Mix music tracks together
             music_start = len(speech_tracks)
@@ -636,11 +665,15 @@ class AudioMixer(BaseTool):
             release = duck_params.get("release_ms", 500)
             music_vol = duck_params.get("music_volume_during_speech", 0.15)
 
+            # Length of the music branch: each track ends at its start offset
+            # plus its own duration (volume and fades don't change length).
+            ends = [self._probe_seconds(t["path"]) for t in music_tracks]
+            music_seconds = None if None in ends else max(
+                float(t.get("start_seconds", 0)) + d for t, d in zip(music_tracks, ends)
+            )
             filter_parts.append(
-                f"{music_in}[speech_key]sidechaincompress="
-                f"threshold=0.02:ratio=9:attack={attack}:release={release}:"
-                f"level_sc=1:mix=0.9[ducked_music];"
-                f"[ducked_music]volume={music_vol * 3}[music_out]"
+                self._sidechain(music_in, "[speech_key]", "[ducked_music]", attack, release, music_seconds)
+                + f";[ducked_music]volume={music_vol * 3}[music_out]"
             )
 
             # Final mix: the other speech branch + ducked music
@@ -672,7 +705,7 @@ class AudioMixer(BaseTool):
         premix_label = "premix"
         if target is not None:
             filter_parts.append(
-                f"[premix]apad=whole_dur={target},atrim=duration={target},"
+                f"[premix]apad,atrim=duration={target},"
                 "asetpts=PTS-STARTPTS[premix_duration]"
             )
             premix_label = "premix_duration"

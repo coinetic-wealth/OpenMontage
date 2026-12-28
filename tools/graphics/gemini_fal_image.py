@@ -1,4 +1,4 @@
-"""Nano Banana Pro generation and editing on fal."""
+"""Nano Banana Pro, 2.1 and 3 generation and editing on fal."""
 
 from tools.fal_media import FalMedia
 
@@ -17,5 +17,9 @@ class GeminiFalImage(FalMedia):
         "gemini-nano-banana-2.1": {
             "generate": "google/nano-banana-2.1",
             "edit": "google/nano-banana-2.1/edit",
+        },
+        "gemini-nano-banana-3": {
+            "generate": "google/nano-banana-3",
+            "edit": "google/nano-banana-3/edit",
         },
     }
